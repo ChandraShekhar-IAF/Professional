@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Stockout That Wasn't a Supply Problem — a DMAIC read · Chandra Shekhar</title>
+<meta name="description" content="Reading an asset-lifecycle fix through DMAIC: what instinct got right, and what the method would have added. About 65% fewer critical-parts stockouts.">
+<style>
+ :root{--primary:#1a365d;--accent:#c9a227;--text:#1a202c;--muted:#4a5568;--border:#e2e8f0;--bg:#f7fafc;--card:#ffffff;
+   --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+ *{margin:0;padding:0;box-sizing:border-box}
+ body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.72;font-size:17px;-webkit-font-smoothing:antialiased}
+ article{max-width:720px;margin:0 auto;background:var(--card);padding:56px 48px 48px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+ .kicker{font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);font-weight:700;filter:brightness(.85)}
+ h1{font-family:var(--serif);font-size:38px;line-height:1.18;color:var(--primary);margin:10px 0 12px;letter-spacing:-.3px}
+ .dek{font-size:19px;color:var(--muted);line-height:1.5;margin-bottom:28px}
+ h2{font-size:22px;color:var(--primary);margin:40px 0 12px;line-height:1.3}
+ h2 .n{color:var(--accent);filter:brightness(.85);margin-right:6px}
+ p{margin:0 0 16px}
+ .lab{font-weight:700;color:var(--primary)}
+ .root{border-left:4px solid var(--accent);background:#fbf7ea;padding:12px 16px;margin:6px 0 18px;font-weight:600}
+ blockquote{font-family:var(--serif);font-size:19px;font-style:italic;color:var(--primary);border-left:3px solid var(--border);padding:4px 0 4px 18px;margin:8px 0 18px}
+ ul,ol{margin:0 0 18px 24px} li{margin-bottom:8px}
+ .results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 22px}
+ .r{border:1px solid var(--border);border-top:3px solid var(--accent);padding:14px 14px 12px;border-radius:4px}
+ .r b{display:block;font-size:26px;color:var(--primary);line-height:1.1;margin-bottom:6px}
+ .r span{font-size:14.5px;color:var(--muted);line-height:1.45;display:block}
+ figure{margin:26px 0 30px} figure img{width:100%;border:1px solid var(--border);border-radius:4px}
+ figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+ .q{background:var(--primary);color:#fff;padding:20px 22px;border-radius:4px;margin-top:34px}
+ .q p{margin:0;font-size:18px} .q .lab{color:var(--accent)}
+ .by{margin-top:30px;padding-top:16px;border-top:1px solid var(--border);font-size:14.5px;color:var(--muted)}
+ @media (max-width:640px){article{padding:32px 18px}h1{font-size:30px}.results{grid-template-columns:1fr}body{font-size:16.5px}}
+ @media print{body{background:#fff}article{box-shadow:none;padding:0}figure,.r,.q{break-inside:avoid}}
+</style>
+</head>
+<body>
+<article>
+<p class="kicker">Operations · Lean Six Sigma · Asset lifecycle</p>
+<h1>The stockout that wasn't a supply problem</h1>
+<p class="dek">Reading an asset-lifecycle fix through DMAIC: what instinct got right, and what the method would have added.</p>
+
+<p>Some years ago, in a large defence-aviation operation, our team cut critical-parts stockouts by about 65%. In the same move we stopped retiring serviceable, high-value components along with old equipment.</p>
+<p>We didn't call it DMAIC at the time. Since then I have trained formally in Lean Six Sigma, and reading the work back through that lens is instructive. Some steps we got right by instinct. Others a structured method would have made faster, easier to prove and harder to undo.</p>
+<p>Here is that read, phase by phase. For each one: what we did, the formal tool, and what it would have added.</p>
+
+<figure><img src="s9_dmaic_then_now.png" alt="DMAIC read of the fix: for each phase, what we did then, the formal tool, and what it adds"><figcaption>The whole story on one page. Detail follows.</figcaption></figure>
+
+<h2>The setting</h2>
+<p>A mixed fleet of ground support and ground handling equipment, part of a ₹200 Cr+ equipment portfolio under my accountability. Every unit carried costly components with a defined service life, and servicing ran on fixed calendar cycles: quarterly, half-yearly and so on. Components that failed between cycles were replaced out of turn against a logged defect report.</p>
+
+<h2><span class="n">1</span>Define: name the real problem, not the loud one</h2>
+<p><span class="lab">What we did.</span> The visible symptom was critical spares running short. The quieter one was serviceable components being written off when equipment reached the end of its service life. For a while these looked like two separate problems. They turned out to be one.</p>
+<p><span class="lab">The formal tool.</span> A project charter (problem statement, scope, goal, owners) and a SIPOC map of suppliers, inputs, process, outputs and customers. Voice of the customer then becomes one measurable requirement, a CTQ. Here it is simple: <em>a serviceable unit, with its critical components, when the operator needs it.</em></p>
+<p><span class="lab">What it would have added.</span> Speed. A SIPOC puts stores, servicing and the operator on one page, and that would have joined the two symptoms on day one. A charter also forces a measurable goal and a named owner, which is what turns a good idea into a project people can be held to.</p>
+
+<h2><span class="n">2</span>Measure: measure the driver, not the calendar</h2>
+<p><span class="lab">What we did.</span> The records were good, but they recorded the calendar: servicing done on schedule, plus out-of-turn replacements against defect reports. What nobody recorded was how much each unit actually ran. We started capturing running for every unit and linked it to that unit's servicing, component-life and malfunction history.</p>
+<p><span class="lab">The formal tool.</span> A data collection plan, an operational definition for each measure, a measurement-system check (do two people logging the same unit get the same number?), and a baseline.</p>
+<p><span class="lab">What it would have added.</span> Evidence that the data could be trusted. When figures are logged by many hands across shifts, that is the first question any reviewer asks. We answered it by habit. A measurement-system check answers it on paper, and protects the result from the first sceptic.</p>
+
+<h2><span class="n">3</span>Analyse: follow the variation</h2>
+<p><span class="lab">What we did.</span> Once usage was visible, the pattern was plain: it was badly uneven. Operators, reasonably, took whichever serviceable unit was nearest and easiest. Some units ran far beyond their planned load while others stood idle. On the busy units, components wore out ahead of their calendar, which meant unplanned replacements and stockouts. The idle units reached the end of their service life, for example at 15 years, with valuable components still unused, and those went out with the equipment.</p>
+<p class="root">Root cause, in one line: component planning was blind to equipment utilisation.</p>
+<p><span class="lab">The formal tool.</span> Stratify the data by unit, and a Pareto chart shows a small number of units carrying most of the running. A fishbone diagram sorts the causes into method, measurement, people and machine. Five Whys walks from "stockout" to "the plan follows the calendar, not the load".</p>
+<p><span class="lab">What it would have added.</span> Proof that travels. We knew the cause; the tools would have shown it on one page to anyone who had to approve the change.</p>
+<blockquote>A machine running all the time is usually a symptom, not an achievement. The reverse is also true: an idle asset is capital standing still.</blockquote>
+<p>That framing, from my management studies, is the deeper point. Over-use and idleness both show up in lifecycle cost long before they show up in a stock report.</p>
+
+<h2><span class="n">4</span>Improve: change the signal, then test the change</h2>
+<p><span class="lab">What we did.</span> We built a component-tracking and lifecycle-monitoring tool keyed to equipment running. Each unit's actual use drove its components' remaining-life forecast, the replacement plan and the replacement budget forecast. Over-used and under-used units became visible, so usage could be managed rather than discovered at failure.</p>
+<p><span class="lab">The formal tool.</span> Generate options, run an FMEA on the new process (what happens if running isn't logged, or a reading is wrong?) and pilot on one equipment class before rolling out.</p>
+<p><span class="lab">What it would have added.</span> Fewer surprises. An FMEA names the ways the new system itself can fail before they happen, and a pilot shows the predicted effect on a small scale first.</p>
+
+<h2><span class="n">5</span>Control: the letter everybody skips</h2>
+<p><span class="lab">What we did.</span> The running data went into the routine stock and budget reviews and the audit checks. That is why the result held: it ran on routine, not on one person watching it.</p>
+<p><span class="lab">The formal tool.</span> A control plan listing each measure, its owner, how often it is checked and what happens when it drifts. A simple control chart on monthly stockouts or on usage spread shows drift before it becomes a shortage. Standard work fixes the method as today's agreed way.</p>
+<p><span class="lab">What it would have added.</span> Durability through handovers. Knowledge that sits in one person's head isn't an asset until it is written down; until then it is a liability with a notice period. A control plan is how it moves from tacit to explicit.</p>
+
+<h2>What changed</h2>
+<div class="results">
+ <div class="r"><b>~65%</b><span>fewer critical-parts stockouts</span></div>
+ <div class="r"><b>Longer</b><span>component life: parts used to their life, not retired unused</span></div>
+ <div class="r"><b>Better</b><span>replacement budget forecasting, driven by actual use</span></div>
+</div>
+
+<h2>Where AI fits today</h2>
+<p>If I were building this now, the obvious extension is a forecasting layer: usage logs feeding a remaining-life prediction for each component, and a flag when a unit's usage drifts from its plan. That is a sensible use of data tools.</p>
+<p>But the order matters. A model on top of unlogged or untrusted usage only forecasts the guess faster. The measurement discipline of phases two and five comes first. The model is an instrument on top of it, not a substitute for it.</p>
+
+<h2>Three lessons that travel</h2>
+<ol>
+ <li><strong>Measure the driver, not the calendar.</strong> If wear follows load, a calendar-based plan will be wrong in both directions at once.</li>
+ <li><strong>Root causes often sit between two sets of records.</strong> Here it sat between the servicing log and the usage log. Neither was wrong; they had simply never been joined.</li>
+ <li><strong>Control is the phase audits test.</strong> An improvement that depends on one person's attention isn't finished.</li>
+</ol>
+<p>None of this is specific to aviation. Any operation that runs costly equipment on a maintenance calendar, whether production lines, utilities, laboratories or fleets, has some version of this gap.</p>
+
+<div class="q"><p><span class="lab">A question for you.</span> In your operation, does maintenance planning follow the calendar or the actual load? And if the two drifted apart, who would notice first?</p></div>
+
+<p class="by">Chandra Shekhar · 20 years in operations and programme leadership · Lean Six Sigma Green Belt</p>
+</article>
+</body>
+</html>
